@@ -1,0 +1,16 @@
+# Convenções do workspace pnpm (padrão juris-* — ADRs 0006 e 0011):
+
+# Node exatamente na faixa dos engines — instalação FALHA (não só avisa) com runtime errado.
+engineStrict: true
+
+# Mapeamento de scope para o registry npm privado do Forgejo (forma canônica do pnpm 11).
+# NUNCA coloque token aqui: a credencial de leitura é configurada por máquina/CI
+# (`pnpm config set --location=global ...`), fora do repositório.
+registries:
+  '@juris': https://forgejo.calegari.app.br/api/packages/LFCSistemas/npm/
+
+# Builds de dependências (o pnpm exige aprovação explícita):
+# esbuild precisa do postinstall (binário); @scarf/scarf é telemetria — negado de propósito.
+allowBuilds:
+  esbuild: true
+  '@scarf/scarf': false

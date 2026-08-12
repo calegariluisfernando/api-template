@@ -1,0 +1,20 @@
+openapi: 3.1.0
+info:
+  title: juris-api-template
+  version: 0.1.0
+  description: Contrato OpenAPI da API — mantenha em sincronia com as rotas.
+paths:
+  /v1/health:
+    get:
+      summary: Estado da aplicação e das dependências
+      responses:
+        '200':
+          description: Aplicação saudável
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: [ok, degraded] }
+                  uptimeSeconds: { type: integer }
+                  database: { type: string, enum: [ok, unavailable] }
