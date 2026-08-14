@@ -1,3 +1,5 @@
 dist/
 coverage/
 pnpm-lock.yaml
+# store do pnpm fica dentro do workspace no runner do Forgejo Actions
+.pnpm-store/
